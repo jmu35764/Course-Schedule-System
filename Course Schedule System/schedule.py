@@ -27,7 +27,7 @@ class Schedule:
         #return self.reader
 
     def get_section(self, subject, catalog, section):
-        print(self.private[(subject, catalog, section)])
+        return print(self.private[(subject, catalog, section)])
         #Here you enter three values and it returns the section
         #This runs a filter using the subject, catalog, and secction values
 
@@ -35,13 +35,13 @@ class Schedule:
         #involvs the use of filters, like get_section but in a broader sense
 
 
-    @classmethod
-    def make_hash(cls):
+    #@classmethod
+    def make_hash(self):
         #print("Hash running")
-        schedule = cls()
+        #schedule = cls()
         #print("Hash running")
-        schedule.load_csv("courses.csv")
-        for row in schedule.reader:
+        self.load_csv("courses.csv")
+        for row in self.reader:
             #print("loop")
             #print(row)
             item = ScheduleItem(
@@ -56,10 +56,10 @@ class Schedule:
                 Instructor=row["Instructor"]
                 )
             key = item.get_key()
-            schedule.private[key] = item
-            schedule.add_entry(key,item)
+            self.private[key] = item
+            self.add_entry(key,item)
             
-            print(item)
+            #print(item)
 
             #print(key)
             #print(key)
@@ -70,5 +70,5 @@ if __name__ == "__main__":
     test_01 = Schedule()
     #test_01.load_csv("courses.csv")
     test_01.make_hash()
-    #test_01.get_section("BIO", "141", "D01")
+    test_01.get_section("BIO", "141", "D01")
 
