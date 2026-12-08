@@ -29,7 +29,9 @@ class ScheduleItem:
 
     def format_row(self):
         #Print  the row based on the keys that were inserted, only value with key, not key itself
-        return print(row['Subject'], row['Catalog'], row['Section'])
+        return print(self.subject, self.catalog, self.section)
 
 
 
+    #create @claassmethod
+    #def from csv_row(cls, row:dict) -> "ScheduleItem"

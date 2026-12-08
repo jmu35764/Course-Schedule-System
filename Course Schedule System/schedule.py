@@ -5,45 +5,18 @@ from schedule_item import ScheduleItem
 class Schedule:
 
     def __init__(self):
-        self.reader = {}
-        self.private = {}
+        #self.reader = {}
+        self._private = {}
     
     
     def add_entry(self, key, item):
-        self.private[key] = item
+        self._private[key] = item
         
     
     def load_csv(self, path):
         file_handle = open(path, "r", newline = "", encoding = "utf-8-sig")
-        self.reader = csv.DictReader(file_handle)
-
-        #return reader
-        
-        #with open(path, mode = "r", newline = "", encoding = "utf-8-sig") as file:
-        #    self.reader  = csv.DictReader(file)
-        #return self.reader
-            #for row in self.reader:
-                #print(row)
-        #return self.reader
-
-    def get_section(self, subject, catalog, section):
-        return print(self.private[(subject, catalog, section)])
-        #Here you enter three values and it returns the section
-        #This runs a filter using the subject, catalog, and secction values
-
-    #def search():
-        #involvs the use of filters, like get_section but in a broader sense
-
-
-    #@classmethod
-    def make_hash(self):
-        #print("Hash running")
-        #schedule = cls()
-        #print("Hash running")
-        self.load_csv("courses.csv")
-        for row in self.reader:
-            #print("loop")
-            #print(row)
+        reader = csv.DictReader(file_handle)
+        for row in reader:
             item = ScheduleItem(
                 subject=row["Subject"],
                 catalog=row["Catalog"],
@@ -56,19 +29,38 @@ class Schedule:
                 Instructor=row["Instructor"]
                 )
             key = item.get_key()
-            self.private[key] = item
             self.add_entry(key,item)
-            
-            #print(item)
+            #item.format_row()
 
-            #print(key)
-            #print(key)
-             #cls[key] = item
 
+    def get_spef_section(self, key):
+        return print(self._private[key])
+
+    #@classmethod
+    def search_courses(self, subject=None, catalog=None, section=None):
+        #schedule = cls
+        return [item.format_row() for item in self._private.values()
+            if (subject is None or item.subject == subject)
+            and (catalog is None or item.catalog == catalog)
+            and (section is None or item.section == section)]
+
+    def search_instructor(self):
+        instructor = input("Instructor last name: ").strip().casefold()
+        #print("Instructor codde")
+        return [item.format_row() for item in self._private.values()
+                   if item.Instructor.split(",", 1)[0].strip().casefold()
+                    == instructor]
 
 if __name__ == "__main__":
     test_01 = Schedule()
+    test_01.load_csv("courses.csv")
     #test_01.load_csv("courses.csv")
-    test_01.make_hash()
-    test_01.get_section("BIO", "141", "D01")
+    #bio_class = test_01.get_spef_section(("BIO", "141", "D01"))
+    #bio_class.format_row()
+    
+    #allbio = test_01.search_courses("BIO", None, None)
+    test_01.search_instructor()
+    #for item in allbio:
+    #    item.format_row()
+    #for each Schedule
 
