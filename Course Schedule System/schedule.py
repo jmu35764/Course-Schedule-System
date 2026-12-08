@@ -46,7 +46,7 @@ class Schedule:
 
     def search_instructor(self):
         instructor = input("Instructor last name: ").strip().casefold()
-        #print("Instructor codde")
+
         return [item.format_row() for item in self._private.values()
                    if item.Instructor.split(",", 1)[0].strip().casefold()
                     == instructor]
