@@ -30,11 +30,11 @@ class Schedule:
                 )
             key = item.get_key()
             self.add_entry(key,item)
-            item.format_row()
+            #item.format_row()
 
 
     def get_spef_section(self, key):
-        return print(self._private[key])
+        return self._private[key].format_row()
 
     #@classmethod
     def search_courses(self, subject = "", catalog = "", section = ""):
@@ -119,9 +119,9 @@ class Schedule:
 
 if __name__ == "__main__":
     test_01 = Schedule()
-    test_01.load_csv("courses.csv")
     #test_01.load_csv("courses.csv")
-    #bio_class = test_01.get_spef_section(("PHY", "141", "D01"))
+    test_01.load_csv("courses.csv")
+    test_01.get_spef_section(("PHY", "141", "D01"))
     #bio_class.format_row()
     
     #allbio = test_01.search_courses("bio", "", "")
