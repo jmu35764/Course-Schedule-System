@@ -29,7 +29,9 @@ class ScheduleItem:
 
     def format_row(self):
         #Print  the row based on the keys that were inserted, only value with key, not key itself
-        return print(self.subject, self.catalog, self.section)
+        return print(f"Subject:{self.subject:<4} Catalog:{self.catalog:<4} Section:{self.section:<5}" 
+        f" Component: {self.component:<4} Session: {self.session:<4} Units: {self.units:<4}"
+        f"Total Enrollment: {self.TotEnrl:<3} Cap Enrollment: {self.CapEnrl:<3} Instructor: {self.Instructor:<25}")
 
 
 
