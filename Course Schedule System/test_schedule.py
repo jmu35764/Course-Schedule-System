@@ -26,8 +26,8 @@ class TestSchedule(unittest.TestCase):
         subject = "BOB"
         catalog = "141"
         section = "D01"
-        key = (subject, catalog, section)
-        scheditem = test01.get_spef_section(key)
+        #key = (subject, catalog, section)
+        scheditem = test01.get_spef_section(subject, catalog, section)
         self.assertEqual(scheditem, None)
 
     def test_lowercase(self):

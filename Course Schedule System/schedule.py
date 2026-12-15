@@ -36,7 +36,7 @@ class Schedule:
             #item.format_row()
 
 
-    def get_spef_section(self, (subject, catalog, section)):
+    def get_spef_section(self, subject, catalog, section):
         subject = subject.strip().upper()
         catalog = catalog.strip()
         section = section.strip().upper()
