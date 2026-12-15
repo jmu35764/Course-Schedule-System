@@ -39,6 +39,9 @@ class TestSchedule(unittest.TestCase):
         up_key = (subject, catalog, section)
         uppercase = test01._private[up_key]
         self.assertIsInstance(uppercase, ScheduleItem)
+
+        test02 = Schedule()
+        test02.load_csv("test_csv.csv")
         subject = "bio"
         catalog = "141"
         section = "D01"
