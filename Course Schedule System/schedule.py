@@ -37,7 +37,10 @@ class Schedule:
 
 
     def get_spef_section(self, key):
-        return self._private[key].format_row()
+        if key not in self._private:
+            return None
+        else:    
+            return self._private[key].format_row()
 
     #@classmethod
     def search_courses(self, subject = "", catalog = "", section = ""):
