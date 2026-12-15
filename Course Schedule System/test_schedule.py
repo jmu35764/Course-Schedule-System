@@ -7,7 +7,7 @@ class TestSchedule(unittest.TestCase):
     def test_csv_load(self):
         test01 = Schedule()
         test01.load_csv("test_csv.csv")
-        self.assertEqual(test01._private, 11)
+        self.assertEqual(len(test01._private), 11)
 
 
 
