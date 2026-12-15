@@ -37,13 +37,13 @@ class TestSchedule(unittest.TestCase):
         catalog = "141"
         section = "D01"
         up_key = (subject, catalog, section)
-        uppercase = test01._private[key]
+        uppercase = test01._private[up_key]
         self.assertIsInstance(scheditem, ScheduleItem)
         subject = "bio"
         catalog = "141"
         section = "D01"
         low_key = (subject, catalog, section)
-        lowercase = test01._private[key]
+        lowercase = test01._private[low_key]
         self.assertEqual(uppercase, lowercase)
 
 
