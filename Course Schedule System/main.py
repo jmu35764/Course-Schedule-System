@@ -29,8 +29,8 @@ def main():
                     subject = input("Subject: ").strip().upper()
                     catalog = input("Catalog: ").strip()
                     section = input("Section: ").strip().upper()
-                    key = (subject, catalog, section)
-                    course = schedule.get_spef_section(key)
+                    #key = (subject, catalog, section)
+                    course = schedule.get_spef_section(subject, catalog, section)
                     #print(course)
                 
                 case 3:
