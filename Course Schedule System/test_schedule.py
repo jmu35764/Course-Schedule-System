@@ -38,7 +38,7 @@ class TestSchedule(unittest.TestCase):
         section = "D01"
         up_key = (subject, catalog, section)
         uppercase = test01._private[up_key]
-        self.assertIsInstance(scheditem, ScheduleItem)
+        self.assertIsInstance(uppercase, ScheduleItem)
         subject = "bio"
         catalog = "141"
         section = "D01"
