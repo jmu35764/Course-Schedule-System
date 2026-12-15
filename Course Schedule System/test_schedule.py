@@ -27,7 +27,7 @@ class TestSchedule(unittest.TestCase):
         catalog = "141"
         section = "D01"
         key = (subject, catalog, section)
-        scheditem = test01.get_spef_section(key)
+        scheditem = test01._private[key]
         self.assertEqual(scheditem, None)
 
 
