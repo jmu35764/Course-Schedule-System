@@ -10,7 +10,10 @@ class Schedule:
     
     
     def add_entry(self, key, item):
-        self._private[key] = item
+        if key in self._private:
+            print("Duplicate Found")
+        else:    
+            self._private[key] = item
         
     
     def load_csv(self, path):
