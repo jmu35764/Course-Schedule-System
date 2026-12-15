@@ -46,6 +46,6 @@ class TestSchedule(unittest.TestCase):
         section = "D01"
         low_key = test02.get_spef_section(subject, catalog, section)
         #lowercase = test01._private[low_key]
-        self.assertEqual(uppercase.format_row(), lowercase.format_row())
+        self.assertEqual(uppercase, lowercase)
 
 
