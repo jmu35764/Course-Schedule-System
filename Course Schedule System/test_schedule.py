@@ -11,7 +11,7 @@ class TestSchedule(unittest.TestCase):
         self.assertEqual(len(test01._private), 11)
 
     def test_find_section(self):
-        test01 = Schedule9)
+        test01 = Schedule()
         test01.load_csv("test_csv.csv")
         subject = "BIO"
         catalog = "141"
