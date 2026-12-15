@@ -36,7 +36,11 @@ class Schedule:
             #item.format_row()
 
 
-    def get_spef_section(self, key):
+    def get_spef_section(self, key = (subject, catalog, section)):
+        subject = subject.strip().upper()
+        catalog = catalog.strip()
+        section = section.strip().upper()
+
         if key not in self._private:
             return None
         else:    
