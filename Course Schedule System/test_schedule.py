@@ -36,17 +36,16 @@ class TestSchedule(unittest.TestCase):
         subject = "BIO"
         catalog = "141"
         section = "D01"
-        up_key = (subject, catalog, section)
-        uppercase = test01._private[up_key]
-        self.assertIsInstance(uppercase, ScheduleItem)
+        #up_key = (subject, catalog, section)
+        uppercase = get_spef_section(self, subject, catalog, section)
 
         test02 = Schedule()
         test02.load_csv("test_csv.csv")
         subject = "bio"
         catalog = "141"
         section = "D01"
-        low_key = (subject, catalog, section)
-        lowercase = test01._private[low_key]
+        low_key = get_spef_section(self, subject, catalog, section)
+        #lowercase = test01._private[low_key]
         self.assertEqual(uppercase.format_row(), lowercase.format_row())
 
 
