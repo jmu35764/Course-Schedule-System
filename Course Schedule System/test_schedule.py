@@ -36,7 +36,7 @@ class TestSchedule(unittest.TestCase):
         subject = "BIO"
         catalog = ""
         section = ""
-        bio_list = search_courses("BIO", "", "")
+        bio_list = test01.search_courses("BIO", "", "")
         for item in bio_list:
             self.assertIsInstance(item, ScheduleItem)
 
