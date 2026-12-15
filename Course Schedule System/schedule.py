@@ -124,7 +124,10 @@ if __name__ == "__main__":
     test_01 = Schedule()
     #test_01.load_csv("courses.csv")
     test_01.load_csv("courses.csv")
-    test_01.get_spef_section(("PHY", "141", "D01"))
+    print(len(test_01._private))
+    print(test_01._private.size())
+
+    #test_01.get_spef_section(("PHY", "141", "D01"))
     #bio_class.format_row()
     
     #allbio = test_01.search_courses("bio", "", "")
