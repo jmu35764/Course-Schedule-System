@@ -21,7 +21,7 @@ class TestSchedule(unittest.TestCase):
         self.assertIsInstance(scheditem, ScheduleItem())
 
     def test_nonexistent(self):
-                test01 = Schedule9)
+        test01 = Schedule()
         test01.load_csv("test_csv.csv")
         subject = ""
         catalog = "141"
