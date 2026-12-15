@@ -30,7 +30,14 @@ class TestSchedule(unittest.TestCase):
         scheditem = test01.get_spef_section(key)
         self.assertEqual(scheditem, None)
 
-
-
+    def test_subject_only(self):
+        test01 = Schedule()
+        test01.load_csv("test_csv.csv")
+        subject = "BIO"
+        catalog = ""
+        section = ""
+        bio_list = search_courses("BIO", "", "")
+        for each item in bio_list:
+            self.assertIsInstance(item, ScheduleItem)
 
 
