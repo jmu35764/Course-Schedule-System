@@ -37,14 +37,14 @@ class TestSchedule(unittest.TestCase):
         catalog = "141"
         section = "D01"
         #up_key = (subject, catalog, section)
-        uppercase = get_spef_section(self, subject, catalog, section)
+        uppercase = test01.get_spef_section(self, subject, catalog, section)
 
         test02 = Schedule()
         test02.load_csv("test_csv.csv")
         subject = "bio"
         catalog = "141"
         section = "D01"
-        low_key = get_spef_section(self, subject, catalog, section)
+        low_key = test02.get_spef_section(self, subject, catalog, section)
         #lowercase = test01._private[low_key]
         self.assertEqual(uppercase.format_row(), lowercase.format_row())
 
