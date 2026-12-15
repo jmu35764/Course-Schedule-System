@@ -23,7 +23,7 @@ class TestSchedule(unittest.TestCase):
     def test_nonexistent(self):
         test01 = Schedule()
         test01.load_csv("test_csv.csv")
-        subject = ""
+        subject = "BOB"
         catalog = "141"
         section = "D01"
         key = (subject, catalog, section)
