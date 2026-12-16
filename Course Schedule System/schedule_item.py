@@ -25,7 +25,3 @@ class ScheduleItem:
         f" Component: {self.component:<4} Session: {self.session:<4} Units: {self.units:<4}"
         f"Total Enrollment: {self.TotEnrl:<3} Cap Enrollment: {self.CapEnrl:<3} Instructor: {self.Instructor:<25}")
 
-
-
-    #create @claassmethod
-    #def from csv_row(cls, row:dict) -> "ScheduleItem"

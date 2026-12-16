@@ -1,11 +1,9 @@
-#from csv import DictReader
 import csv
 from schedule_item import ScheduleItem
 
 class Schedule:
 
     def __init__(self):
-        #self.reader = {}
         self._private = {}
     
     
@@ -33,7 +31,6 @@ class Schedule:
                 )
             key = item.get_key()
             self.add_entry(key,item)
-            #item.format_row()
 
 
     def get_spef_section(self, subject, catalog, section):
@@ -46,9 +43,7 @@ class Schedule:
         else:    
             return self._private[key].format_row()
 
-    #@classmethod
     def search_courses(self, subject = "", catalog = "", section = ""):
-        #schedule = cls
         if subject == "":
             subject = input("Subject: ").strip().upper()
         else:
@@ -89,7 +84,6 @@ class Schedule:
                     == instructor]
 
     def search_courses_and_instr(self, subject = "", catalog = "", section = "", instructor = ""):
-        #schedule = cls
         if subject == "":
             subject = input("Subject: ").strip().upper()
         else:
@@ -130,20 +124,13 @@ class Schedule:
 if __name__ == "__main__":
     test_01 = Schedule()
     #test_01.load_csv("courses.csv")
-    test_01.load_csv("courses.csv")
-    print(len(test_01._private))
-    print(test_01._private.size())
+    #print(len(test_01._private))
 
-    #test_01.get_spef_section(("PHY", "141", "D01"))
-    #bio_class.format_row()
+    #test_01.get_spef_section("PHY", "141", "D01")
     
-    #allbio = test_01.search_courses("bio", "", "")
+    #test_01.search_courses("bio", "141", "")
     #candin = test_01.search_courses_and_instr("bio", "", "", "Hardage")
-    #bob = test_01.search_courses("BOB", None, None)
-    #print(bob)
-    #allcsc = test_01.search_courses("BIO", None, None)
+    #test_01.search_courses("BOB", "", "")
     #test_01.search_instructor()
-    #for item in allbio:
-    #    item.format_row()
-    #for each Schedule
+
 

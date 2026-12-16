@@ -16,40 +16,33 @@ def main():
         print("5. Search by key fields AND instructor surname")
         print("0. Exit")
 
-        entry = int(input())
+        entry = input()
 
-    #if isinstance(entry, int)
-        if (entry >= 0) or (entry <= 5):
+        if (entry in "123450"):
             match entry:
-                case 1:
+                case "1":
                     full_sched = [item.format_row() for item in schedule._private.values()]
-                    #print(full_sched)
 
-                case 2:
+                case "2":
                     subject = input("Subject: ").strip().upper()
                     catalog = input("Catalog: ").strip()
                     section = input("Section: ").strip().upper()
-                    #key = (subject, catalog, section)
                     course = schedule.get_spef_section(subject, catalog, section)
-                    #print(course)
                 
-                case 3:
-                    #return schedule.search_courses("", "", "")
+                case "3":
                     comb_course = schedule.search_courses("", "", "")
-                    #print(comb_course)
 
-                case 4:
-                    #return schedule.search_instructor()
+                case "4":
                     instr_course = schedule.search_instructor()
-                    #print(instr_course)
 
-                case 5:
-                    #return schedule.search_courses_and_instr("","","","")
+                case "5":
                     field_instr = schedule.search_courses_and_instr("","","","")
-                    #print(field_instr)
 
-                case 0:
+                case "0":
                     return print("Exiting....")
+                
+                case _:
+                    print("Invalid Entry")
 
 
 if __name__ == "__main__":
